@@ -43,7 +43,12 @@ title: Assaf's Recipes
 {%- comment -%} Recipes whose category is missing or not listed in _data/categories.yml {%- endcomment -%}
 {%- assign known = site.data.categories | map: 'id' -%}
 {%- assign other = '' | split: '' -%}
-{%- for r in site.recipes -%}{%- unless known contains r.category -%}{%- assign other = other | push: r -%}{%- endunless -%}{%- endfor -%}
+{%- for r in site.recipes -%}
+  {%- assign rcats = r.category | join: ',' | split: ',' -%}
+  {%- assign found = false -%}
+  {%- for id in rcats -%}{%- if known contains id -%}{%- assign found = true -%}{%- endif -%}{%- endfor -%}
+  {%- unless found -%}{%- assign other = other | push: r -%}{%- endunless -%}
+{%- endfor -%}
 {% if other.size > 0 %}
 <section class="wrap shelf" id="other" data-shelf>
   <div class="shelf__head"><h2>Other</h2><span class="shelf__count">{{ other.size }}</span></div>

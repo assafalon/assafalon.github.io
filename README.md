@@ -40,6 +40,7 @@ image: /pictures/shakshuka.jpg   # optional
 - `### Heading` makes a small sub-heading, e.g. "Dry ingredients".
 - Anything after `<!-- hebrew -->` becomes a separate עברית tab. If you're not writing a Hebrew version, leave the marker out.
 - If the whole recipe is in Hebrew, add `lang: he`.
+- A recipe can be in several categories: `category: [everyday, soups]`. The first one listed is its main category, which sets its tile color and the "More …" suggestions.
 - The filename sets the address: `_recipes/shakshuka.md` is published at `/shakshuka.html`.
 
 ## Photos

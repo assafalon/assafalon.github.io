@@ -219,3 +219,5 @@ button { font: inherit; color: inherit; }
 .az__list a:hover { color: var(--accent-ink); text-decoration: underline; }
 .az__he { color: var(--muted); font-size: .9rem; }
 .az__cat { margin-inline-start: auto; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+.eyebrows { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }

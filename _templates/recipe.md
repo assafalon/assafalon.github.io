@@ -5,6 +5,7 @@
 
 title: Shakshuka
 category: everyday          # one of: everyday, baking, casserole, soups, cocktails
+                            # several? use a list: [everyday, soups]
 
 # Everything below is optional — delete what you don't need.
 title_he: שקשוקה             # Hebrew title, shown under the English one

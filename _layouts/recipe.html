@@ -1,7 +1,9 @@
 ---
 layout: default
 ---
-{%- assign cat = site.data.categories | where: 'id', page.category | first -%}
+{%- assign cats = page.category | join: ',' | split: ',' -%}
+{%- comment -%} The first category listed is the "main" one, used for "More …" below. {%- endcomment -%}
+{%- assign cat = site.data.categories | where: 'id', cats[0] | first -%}
 {%- assign parts = content | split: '<!-- hebrew -->' -%}
 {%- assign english = parts[0] | strip -%}
 {%- assign hebrew = parts[1] | strip -%}
@@ -9,7 +11,11 @@ layout: default
 <article class="recipe wrap">
   <header class="recipe__head{% if page.image %} recipe__head--image{% endif %}">
     <div class="recipe__titles">
-      {% if cat %}<a class="eyebrow" href="{{ '/' | append: cat.id | append: '.html' | relative_url }}">{{ cat.name }}</a>{% endif %}
+      <div class="eyebrows">
+        {%- for id in cats %}{% assign c = site.data.categories | where: 'id', id | first %}{% if c %}
+        <a class="eyebrow" href="{{ '/' | append: c.id | append: '.html' | relative_url }}">{{ c.name }}</a>
+        {%- endif %}{% endfor %}
+      </div>
       <h1>{{ page.title }}</h1>
       {% if page.title_he %}<p class="recipe__he" lang="he" dir="rtl">{{ page.title_he }}</p>{% endif %}
       {% if page.yield %}<p class="recipe__yield">{{ page.yield }}</p>{% endif %}

@@ -12,7 +12,7 @@ category: everyday   # everyday, baking, casserole, soups or cocktails
 - 2 tsp Turmeric
 - 1 tsp Coriander seeds
 - 1/2 tsp Chili powder
-- - 1 tbsp Ginger
+- 1 tbsp Ginger
 - 4 cloves of garlic, sliced
 - 1/2 onion, sliced
 - 28 oz crushed tomato

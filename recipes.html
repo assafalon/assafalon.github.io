@@ -26,11 +26,12 @@ description: Every recipe on the site, A to Z.
       <h2 class="az__letter">{{ letter }}</h2>
       <ul class="az__list">
       {%- endif %}
-        {%- assign cat = site.data.categories | where: 'id', r.category | first %}
-        <li data-search="{{ r.title | downcase }} {{ r.title_he }} {{ cat.name | default: r.category | downcase }}">
+        {%- assign rcats = r.category | join: ',' | split: ',' -%}
+        {%- capture catnames -%}{% for id in rcats %}{% assign c = site.data.categories | where: 'id', id | first %}{{ c.name | default: id }}{% unless forloop.last %} · {% endunless %}{% endfor %}{%- endcapture %}
+        <li data-search="{{ r.title | downcase }} {{ r.title_he }} {{ catnames | downcase }}">
           <a href="{{ r.url | relative_url }}">{{ r.title }}</a>
           {% if r.title_he %}<span class="az__he" lang="he" dir="rtl">{{ r.title_he }}</span>{% endif %}
-          <span class="az__cat">{{ cat.name | default: r.category | default: 'Uncategorized' }}</span>
+          <span class="az__cat">{{ catnames | default: 'Uncategorized' }}</span>
         </li>
     {%- endfor %}
     {%- unless letter == '' %}</ul></div>{% endunless %}

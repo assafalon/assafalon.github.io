@@ -1,5 +1,6 @@
 {%- assign r = include.recipe -%}
-<a class="card" href="{{ r.url | relative_url }}" data-category="{{ r.category }}" data-search="{{ r.title | downcase }} {{ r.title_he }} {{ r.category }}">
+{%- assign rcats = r.category | join: ',' | split: ',' -%}
+<a class="card" href="{{ r.url | relative_url }}" data-category="{{ rcats[0] }}" data-search="{{ r.title | downcase }} {{ r.title_he }} {{ rcats | join: ' ' }}">
   <div class="card__media{% unless r.image %} card__media--empty{% endunless %}">
     {%- if r.image -%}
     <img src="{{ r.image | relative_url }}" alt="" loading="lazy">
