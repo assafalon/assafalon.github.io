@@ -1,0 +1,27 @@
+title: Assaf's Recipes
+description: A collection of Assaf's favorite recipes.
+repository: assafalon/assafalon.github.io
+lang: en
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+
+# Every file in _recipes/ becomes a page at /<filename>.html
+collections:
+  recipes:
+    output: true
+    permalink: /:path.html
+
+defaults:
+  - scope:
+      type: recipes
+    values:
+      layout: recipe
+
+exclude:
+  - README.md
+  - _templates
+  - test.txt
+  - .DS_Store

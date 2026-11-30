@@ -1,99 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A collection of Assaf's favorite recipes.">
-    <title>Assaf's Recipe Collection</title>
-    <!-- Link to CSS -->
-    <link rel="stylesheet" href="styles.css">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <!-- Header -->
-    <header class="bg-warning text-white text-center py-4">
-        <h1>Assaf's Recipe Collection</h1>
-    </header>
+---
+layout: default
+title: Assaf's Recipes
+---
+<section class="hero wrap">
+  <div class="hero__text">
+    <h1>Assaf's <em>Recipes</em></h1>
+    <p class="lede">Family favorites, written down so we stop asking each other how we made them.</p>
+    <label class="search">
+      <span class="visually-hidden">Search recipes</span>
+      <input type="search" id="search" placeholder="Search {{ site.recipes.size }} recipes…" autocomplete="off">
+    </label>
+  </div>
+  <div class="hero__photos" aria-hidden="true">
+    <img src="{{ '/pictures/prosciutto_elephant_ears_4.jpg' | relative_url }}" alt="">
+    <img src="{{ '/pictures/Rakott_Kaposzta.jpg' | relative_url }}" alt="">
+    <img src="{{ '/pictures/tarator.jpg' | relative_url }}" alt="">
+  </div>
+</section>
 
-    <!-- Navigation Bar -->
-    <!--div id="navbar-placeholder"></div>
-    <script>
-        fetch('navbar.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('navbar-placeholder').innerHTML = data;
-            })
-            .catch(error => console.error('Error loading navbar:', error));
-    </script-->
+<nav class="chips wrap" aria-label="Jump to category">
+  {% for c in site.data.categories %}
+  <a class="chip" href="#{{ c.id }}">{{ c.name }}</a>
+  {% endfor %}
+  <a class="chip chip--all" href="{{ '/recipes.html' | relative_url }}">All recipes A–Z →</a>
+</nav>
 
+{% for c in site.data.categories %}
+{%- assign recipes = site.recipes | where: 'category', c.id | sort: 'title' -%}
+{% if recipes.size > 0 %}
+<section class="wrap shelf" id="{{ c.id }}" data-shelf>
+  <div class="shelf__head">
+    <h2><a href="{{ '/' | append: c.id | append: '.html' | relative_url }}">{{ c.name }}</a></h2>
+    <span class="shelf__count">{{ recipes.size }}</span>
+  </div>
+  <div class="grid">
+    {% for r in recipes %}{% include card.html recipe=r %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endfor %}
 
-    <!-- Main Content -->
-<div class="container my-5">
-    <h2 class="text-center mb-4">Recipe Categories</h2>
-    <div class="row">
-        <!-- Card 1 -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <a href="everyday.html" class="card-link">
-                <div class="card">
-                    <h5 class="card-title">Everyday Staples</h5>
-                    <img src="pictures/everyday.webp" class="card-img-top" alt="Everyday staples">
-                    <div class="card-body">
-                        <p class="card-text text-center"></p>
-                    </div>
-                </div>
-            </a>
-        </div>
+{%- comment -%} Recipes whose category is missing or not listed in _data/categories.yml {%- endcomment -%}
+{%- assign known = site.data.categories | map: 'id' -%}
+{%- assign other = '' | split: '' -%}
+{%- for r in site.recipes -%}{%- unless known contains r.category -%}{%- assign other = other | push: r -%}{%- endunless -%}{%- endfor -%}
+{% if other.size > 0 %}
+<section class="wrap shelf" id="other" data-shelf>
+  <div class="shelf__head"><h2>Other</h2><span class="shelf__count">{{ other.size }}</span></div>
+  <div class="grid">
+    {% for r in other %}{% include card.html recipe=r %}{% endfor %}
+  </div>
+</section>
+{% endif %}
 
-        <!-- Card 2 -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <a href="baking.html" class="card-link">
-                <div class="card">
-                    <h5 class="card-title">Baking</h5>
-                    <img src="pictures/baking.webp" class="card-img-top" alt="Baking">
-                    <div class="card-body">
-                        <p class="card-text text-center"></p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <a href="cocktails.html" class="card-link">
-                <div class="card">
-                    <h5 class="card-title">Cocktails</h5>
-                    <img src="pictures/cocktails.webp" class="card-img-top" alt="Cocktails">
-                    <div class="card-body">
-                        <p class="card-text text-center"></p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <a href="soups.html" class="card-link">
-                <div class="card">
-                    <h5 class="card-title">Soups</h5>
-                    <img src="pictures/soups.webp" class="card-img-top" alt="Cocktails">
-                    <div class="card-body">
-                        <p class="card-text text-center"></p>
-                    </div>
-                </div>
-            </a>
-        </div>
-        <!-- Add more cards as needed -->
-    </div>
-</div>
-
-    <!-- Footer -->
-    <footer class="bg-dark text-white text-center py-3">
-        <a class="d-flex justify-content-center" href="https://www.blockchain.com/explorer/search?search=1DtQVm2CbJhr2AhdhoHqN4BfdoanUjaF5R" target="_blank" style="background: transparent; border: none; color: transparent; text-decoration: none; cursor: default;">Donate</a>
-        <p>&copy; 2024 Assaf's Recipes. All rights reserved.</p>
-    </footer>
-
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<p class="wrap empty" id="no-results" hidden>No recipes match that search.</p>

@@ -1,0 +1,14 @@
+{%- assign r = include.recipe -%}
+<a class="card" href="{{ r.url | relative_url }}" data-category="{{ r.category }}" data-search="{{ r.title | downcase }} {{ r.title_he }} {{ r.category }}">
+  <div class="card__media{% unless r.image %} card__media--empty{% endunless %}">
+    {%- if r.image -%}
+    <img src="{{ r.image | relative_url }}" alt="" loading="lazy">
+    {%- else -%}
+    <span aria-hidden="true">{{ r.title | slice: 0 }}</span>
+    {%- endif -%}
+  </div>
+  <div class="card__body">
+    <h3 class="card__title">{{ r.title }}</h3>
+    {%- if r.title_he %}<p class="card__he" lang="he" dir="rtl">{{ r.title_he }}</p>{% endif -%}
+  </div>
+</a>

@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- assign cat = site.data.categories | where: 'id', page.category | first -%}
+{%- assign recipes = site.recipes | where: 'category', page.category | sort: 'title' -%}
+<section class="wrap page-head">
+  <a class="eyebrow" href="{{ '/' | relative_url }}">All recipes</a>
+  <h1>{{ cat.name }}</h1>
+  {% if cat.blurb %}<p class="lede">{{ cat.blurb }}</p>{% endif %}
+</section>
+<section class="wrap">
+  <div class="grid">
+    {% for r in recipes %}{% include card.html recipe=r %}{% endfor %}
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+layout: default
+title: All Recipes
+description: Every recipe on the site, A to Z.
+---
+{%- assign all = site.recipes | sort_natural: 'title' -%}
+<section class="wrap page-head">
+  <a class="eyebrow" href="{{ '/' | relative_url }}">Home</a>
+  <h1>All recipes</h1>
+  <p class="lede">All {{ all.size }} recipes, A to Z.</p>
+  <label class="search">
+    <span class="visually-hidden">Filter recipes</span>
+    <input type="search" id="index-filter" placeholder="Filter…" autocomplete="off">
+  </label>
+</section>
+
+<section class="wrap">
+  <div class="az" id="az">
+    {%- assign letter = '' -%}
+    {%- for r in all -%}
+      {%- assign first = r.title | slice: 0 | upcase -%}
+      {%- if first != letter -%}
+        {%- unless letter == '' %}</ul></div>{% endunless %}
+        {%- assign letter = first %}
+    <div class="az__group" data-az-group>
+      <h2 class="az__letter">{{ letter }}</h2>
+      <ul class="az__list">
+      {%- endif %}
+        {%- assign cat = site.data.categories | where: 'id', r.category | first %}
+        <li data-search="{{ r.title | downcase }} {{ r.title_he }} {{ cat.name | default: r.category | downcase }}">
+          <a href="{{ r.url | relative_url }}">{{ r.title }}</a>
+          {% if r.title_he %}<span class="az__he" lang="he" dir="rtl">{{ r.title_he }}</span>{% endif %}
+          <span class="az__cat">{{ cat.name | default: r.category | default: 'Uncategorized' }}</span>
+        </li>
+    {%- endfor %}
+    {%- unless letter == '' %}</ul></div>{% endunless %}
+  </div>
+  <p class="empty" id="az-empty" hidden>No recipes match that filter.</p>
+</section>

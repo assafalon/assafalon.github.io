@@ -1,0 +1,87 @@
+---
+layout: default
+---
+{%- assign cat = site.data.categories | where: 'id', page.category | first -%}
+{%- assign parts = content | split: '<!-- hebrew -->' -%}
+{%- assign english = parts[0] | strip -%}
+{%- assign hebrew = parts[1] | strip -%}
+
+<article class="recipe wrap">
+  <header class="recipe__head{% if page.image %} recipe__head--image{% endif %}">
+    <div class="recipe__titles">
+      {% if cat %}<a class="eyebrow" href="{{ '/' | append: cat.id | append: '.html' | relative_url }}">{{ cat.name }}</a>{% endif %}
+      <h1>{{ page.title }}</h1>
+      {% if page.title_he %}<p class="recipe__he" lang="he" dir="rtl">{{ page.title_he }}</p>{% endif %}
+      {% if page.yield %}<p class="recipe__yield">{{ page.yield }}</p>{% endif %}
+      <div class="recipe__tools">
+        <button type="button" class="tool" data-print>Print</button>
+        <button type="button" class="tool" data-cook-mode hidden aria-pressed="false" title="Keeps your screen from going dark while you cook">Keep screen on</button>
+      </div>
+    </div>
+    {% if page.image %}
+    <figure class="recipe__photo">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+      {% if page.image_credit %}<figcaption>{{ page.image_credit | markdownify | remove: '<p>' | remove: '</p>' }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+  </header>
+
+  {% if hebrew != '' %}
+  <div class="lang-tabs" role="tablist">
+    <button type="button" role="tab" data-lang-tab="en" aria-selected="true">English</button>
+    <button type="button" role="tab" data-lang-tab="he" aria-selected="false" lang="he">עברית</button>
+  </div>
+  {% endif %}
+
+  <div class="recipe__body" data-lang-panel="en"{% if page.lang == 'he' %} lang="he" dir="rtl"{% endif %}>
+    {{ english }}
+  </div>
+  {% if hebrew != '' %}
+  <div class="recipe__body" data-lang-panel="he" lang="he" dir="rtl" hidden>
+    {{ hebrew }}
+  </div>
+  {% endif %}
+
+  {% if page.steps %}
+  <section class="steps">
+    {% for s in page.steps %}
+    <div class="step">
+      <button type="button" class="step__media" {% if s.video %}data-video="{{ s.video | relative_url }}" data-title="{{ s.title }}" aria-label="Play video: {{ s.title }}"{% else %}disabled{% endif %}>
+        {% if s.thumbnail %}<img src="{{ s.thumbnail | relative_url }}" alt="" loading="lazy">{% endif %}
+        {% if s.video %}<span class="play" aria-hidden="true"></span>{% endif %}
+      </button>
+      <div class="step__text">
+        <span class="step__num">{{ forloop.index }}</span>
+        <h3>{{ s.title }}</h3>
+        {{ s.text | markdownify }}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+  <dialog class="video-dialog">
+    <form method="dialog"><button class="video-dialog__close" aria-label="Close">&times;</button></form>
+    <h3 class="video-dialog__title"></h3>
+    <video controls playsinline preload="none"></video>
+  </dialog>
+  {% endif %}
+
+  {% if page.gallery %}
+  <section class="gallery">
+    {% for g in page.gallery %}
+    <a href="{{ g | relative_url }}" target="_blank" rel="noopener"><img src="{{ g | relative_url }}" alt="{{ page.title }} photo {{ forloop.index }}" loading="lazy"></a>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if cat %}
+  {%- assign more = site.recipes | where: 'category', cat.id | sort: 'title' -%}
+  {% if more.size > 1 %}
+  <aside class="more">
+    <h2>More {{ cat.name | downcase }}</h2>
+    <div class="grid grid--small">
+      {% for r in more %}{% unless r.url == page.url %}{% include card.html recipe=r %}{% endunless %}{% endfor %}
+    </div>
+  </aside>
+  {% endif %}
+  {% endif %}
+</article>

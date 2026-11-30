@@ -1,0 +1,18 @@
+# Categories appear on the home page in this order.
+# To add a category: add an entry here, and create a page like soups.html
+# (copy one of the existing category pages and change `category:`).
+- id: everyday
+  name: Everyday Staples
+  blurb: The things we make again and again.
+- id: baking
+  name: Baking
+  blurb: Cakes, breads and other things from the oven.
+- id: casserole
+  name: Casseroles
+  blurb: One dish, a hot oven, and dinner is done.
+- id: soups
+  name: Soups
+  blurb: Hot, cold, and grandpa's.
+- id: cocktails
+  name: Cocktails
+  blurb: Shaken, never stirred (mostly).
