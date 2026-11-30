@@ -45,10 +45,6 @@ yield: Makes 3 rolls
 6. Bake in a convection oven at 350°F for about 30 minutes, checking the color. Take them out when they're nicely brown.
 7. Let cool a little, and enjoy.
 
-## Notes
-
-- The original recipe calls for an extra egg yolk too, but Shlomo buys extra-large eggs that often have two yolks, so one egg is enough.
-
 <!-- hebrew -->
 
 ## רכיבים
@@ -91,6 +87,3 @@ yield: Makes 3 rolls
 6. לתנור טורבו 350°F במשך בערך 30 דקות ובודקת צבע. כשהן חומות כמו שראית — להוציא
 7. להמתין קצת, ובתיאבון
 
-## הערות
-
-- כתוב לי גם עוד חלמון, אבל שלמה קונה ביצים אקסטרה ויש כבר 2 חלמונים בביצה אחת
