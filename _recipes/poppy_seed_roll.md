@@ -1,5 +1,5 @@
 ---
-title: Poppy Seed Rolada
+title: Poppy Seed Roll
 title_he: רולדת פרג
 category: baking
 yield: Makes 3 rolls
@@ -15,6 +15,7 @@ yield: Makes 3 rolls
 - 3 tbsp sugar
 - ½ cup lukewarm water
 - 1 large egg
+- 1 egg yolk
 
 ### Filling and topping
 
@@ -27,7 +28,7 @@ yield: Makes 3 rolls
 
 1. Put the flour in a bowl and mix the soft butter into it.
 2. Add the yeast and the sugar.
-3. Finally, add the lukewarm water and the egg.
+3. Finally, add the lukewarm water and the egg and yolk.
 4. It's a soft dough. Knead it a little, then put it in the fridge for at least 2 hours, or overnight, to rise. Don't let it rise outside the fridge.
 
 ### Filling
@@ -60,6 +61,7 @@ yield: Makes 3 rolls
 - 3 כפות סוכר
 - חצי כוס מים פושרים
 - ביצה בגודל L
+- חלמון
 
 ### מילוי וציפוי
 
@@ -72,7 +74,7 @@ yield: Makes 3 rolls
 
 1. שמתי את הקמח וערבבתי את החמאה הרכה לתוך הקמח
 2. הוספתי שמרים ו־3 כפות סוכר
-3. ובסוף הוספתי את המים הפושרים ואת הביצה
+3. ובסוף הוספתי את המים הפושרים את הביצה והחלמון
 4. בכל אופן זה בצק רך. לשים קצת ולשים במקרר לפחות שעתיים או במשך הלילה לתפוח. לא תפיחה בחוץ
 
 ### מילוי
