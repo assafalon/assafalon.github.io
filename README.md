@@ -51,7 +51,8 @@ Recipes without a photo get a colored tile with their first letter.
 
 ## Categories
 
-Categories are listed in `_data/categories.yml`. To add one, add an entry there and copy `soups.html` to `<new-id>.html`, changing `category:` to the new id.
+Categories are listed in `_data/categories.yml`. To add one, add an entry there. That's enough for it to show up on the home page and in the menu.
+To also give it its own page, copy `soups.html` to `<new-id>.html` and change `category:` (and `title:`) to match. Until that page exists, its links go to its section on the home page.
 
 ## Videos as steps
 

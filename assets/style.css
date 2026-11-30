@@ -18,6 +18,7 @@
   --tint-casserole: #dfc9b5;
   --tint-soups: #d3e2cc;
   --tint-cocktails: #f1d993;
+  --tint-holiday: #e7c4c0;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -106,6 +107,7 @@ button { font: inherit; color: inherit; }
 .card[data-category="casserole"] { --tint: var(--tint-casserole); }
 .card[data-category="soups"]     { --tint: var(--tint-soups); }
 .card[data-category="cocktails"] { --tint: var(--tint-cocktails); }
+.card[data-category="holiday"]   { --tint: var(--tint-holiday); }
 
 /* ---------- Recipe ---------- */
 .eyebrow { display: inline-block; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 600; color: var(--accent); text-decoration: none; margin-bottom: .75rem; }

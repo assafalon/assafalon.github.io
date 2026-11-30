@@ -30,7 +30,7 @@ title: Assaf's Recipes
 {% if recipes.size > 0 %}
 <section class="wrap shelf" id="{{ c.id }}" data-shelf>
   <div class="shelf__head">
-    <h2><a href="{{ '/' | append: c.id | append: '.html' | relative_url }}">{{ c.name }}</a></h2>
+    {% include cat-url.html id=c.id %}<h2><a href="{{ cat_url }}">{{ c.name }}</a></h2>
     <span class="shelf__count">{{ recipes.size }}</span>
   </div>
   <div class="grid">

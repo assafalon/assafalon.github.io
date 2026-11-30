@@ -24,7 +24,7 @@
       <nav class="site-nav" aria-label="Site">
         <a class="site-nav__all" href="{{ '/recipes.html' | relative_url }}"{% if page.url == '/recipes.html' %} aria-current="page"{% endif %}>All recipes</a>
         {% for c in site.data.categories %}
-        <a href="{{ '/' | append: c.id | append: '.html' | relative_url }}"{% assign pc = page.category | join: ',' | split: ',' %}{% if pc contains c.id %} aria-current="page"{% endif %}>{{ c.name }}</a>
+        {% include cat-url.html id=c.id %}<a href="{{ cat_url }}"{% assign pc = page.category | join: ',' | split: ',' %}{% if pc contains c.id %} aria-current="page"{% endif %}>{{ c.name }}</a>
         {% endfor %}
       </nav>
     </div>
