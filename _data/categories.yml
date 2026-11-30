@@ -13,6 +13,10 @@
 - id: soups
   name: Soups
   blurb: Hot, cold, and grandpa's.
+- id: holiday
+  name: Holiday Dishes
+  blurb: Holiday dishes
+
 - id: cocktails
   name: Cocktails
   blurb: Shaken, never stirred (mostly).
