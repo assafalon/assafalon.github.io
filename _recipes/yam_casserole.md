@@ -1,6 +1,6 @@
 ---
 title: Yam Casserole
-category: casserole
+category: [casserole,holiday]
 ---
 
 ## Ingredients
