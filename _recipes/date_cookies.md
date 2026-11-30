@@ -35,7 +35,6 @@ category: baking
 ## Notes
 
 - Make as much dough as you have dates. I used 2 packages of dates.
-- Ella helped me — she knows how to make the balls.
 - If you have dough left over, fill it with grated cheese mixed with an egg to make cheese sambusak, or freeze the dough if it's too much.
 
 <!-- hebrew -->
@@ -71,7 +70,6 @@ category: baking
 ## הערות
 
 - לפי כמות התמרים כך הבצק. עשיתי 2 חבילות תמרים
-- אלה עזרה לי, היא יודעת לעשות את הכדורים
 - אם נשאר בצק אפשר לעשות סמבוסק גבינה עם גבינה מגוררת וביצה, או לשים את הבצק בפריזר אם זה יותר מדי
 
 בהצלחה!
