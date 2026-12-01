@@ -5,7 +5,7 @@ category: baking
 yield: Enough for 3 rolls
 ---
 
-Used in the [Poppy Seed Rolada](/poppy_seed_rolada.html) and [Hamantaschen](/hamantaschen.html).
+Used in the [Poppy Seed Roll](/poppy_seed_roll.html) and [Hamantaschen](/hamantaschen.html).
 
 ## Ingredients
 
@@ -25,7 +25,7 @@ Used in the [Poppy Seed Rolada](/poppy_seed_rolada.html) and [Hamantaschen](/ham
 
 <!-- hebrew -->
 
-משמש ל[רולדת פרג](/poppy_seed_rolada.html) ול[אוזני המן](/hamantaschen.html).
+משמש ל[רולדת פרג](/poppy_seed_roll.html) ול[אוזני המן](/hamantaschen.html).
 
 ## רכיבים
 
