@@ -24,4 +24,5 @@ exclude:
   - README.md
   - _templates
   - test.txt
+  - recipe-inbox
   - .DS_Store
