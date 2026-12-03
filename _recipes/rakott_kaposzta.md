@@ -2,9 +2,37 @@
 title: Rakott Káposzta
 title_he: "כרוב ובשר הונגרי: רקוט קאפוסטה"
 category: casserole
-lang: he
 image: /pictures/Rakott_Kaposzta.jpg
 ---
+
+## Ingredients
+
+- 3 onions, diced
+- 3 tbsp oil or butter
+- 1 green pepper, diced
+- 200 g bacon, cut into 1 cm cubes
+- 3 tbsp sweet paprika
+- 1 kg ground beef
+- 2 cups cooked white rice
+- 1 kg sauerkraut
+- 6 containers sour cream (200 g each)
+- Salt and pepper, to taste
+
+## Instructions
+
+1. Sauté the onion in the oil. Add the green pepper, then the bacon, and fry until browned.
+2. Add the ground beef and cook until it is no longer pink.
+3. Take off the heat and season with the paprika, salt and black pepper. Add the rice and cook for a few more minutes.
+4. Drain the sauerkraut, rinse it a little in water to take out some of the saltiness, and squeeze it dry.
+5. In a separate bowl, stir the sour cream well.
+6. In a Pyrex dish or baking pan, spread a nice layer of the meat mixture and top it with a layer of sauerkraut. Spread generously with sour cream. Repeat once more.
+7. Sprinkle a little paprika on top for decoration, and bake in an oven preheated to 170°C (340°F) for about half an hour.
+
+## Notes
+
+- You can make it richer with smoked, ground pork and slices of juicy kabanos sausage or spicy sausages.
+
+<!-- hebrew -->
 
 ## החומרים
 
